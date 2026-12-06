@@ -238,12 +238,6 @@ Each experiment notebook can reuse an existing run without retraining by setting
 }
 ```
 
-## License
-
-Code released under the MIT License — see [LICENSE](LICENSE).
-The Multi30k text in `data/` is redistributed for reproducibility only; see
-[`data/README.md`](data/README.md) for its provenance and terms.
-
 ## Acknowledgements
 
 Built with [PyTorch](https://pytorch.org), [spaCy](https://spacy.io),
@@ -251,3 +245,9 @@ Built with [PyTorch](https://pytorch.org), [spaCy](https://spacy.io),
 [NLTK](https://www.nltk.org) and
 [rouge-score](https://github.com/google-research/google-research/tree/master/rouge).
 Dataset: Multi30k (Elliott et al., 2016, 2017).
+
+## License
+
+Code released under the MIT License — see [LICENSE](LICENSE).
+The Multi30k text in `data/` is redistributed for reproducibility only; see
+[`data/README.md`](data/README.md) for its provenance and terms.
