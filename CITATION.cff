@@ -1,0 +1,29 @@
+﻿cff-version: 1.2.0
+message: "If you use this code or these results, please cite it as below."
+title: "Comparative Analysis of RNN–GRU, LSTM–GRU and Transformer Models for Neural Machine Translation across Three Language Pairs"
+type: software
+authors:
+  - alias: NESHADUR
+    # Replace the alias with your real name before publishing, e.g.
+    # given-names: Ali
+    # family-names: Neshadur
+repository-code: "https://github.com/NESHADUR/transformer-vs-recurrent-machine-translation"
+url: "https://github.com/NESHADUR/transformer-vs-recurrent-machine-translation"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-06"
+keywords:
+  - neural machine translation
+  - transformer
+  - LSTM
+  - GRU
+  - recurrent neural networks
+  - attention
+  - Multi30k
+  - reproducible research
+abstract: >-
+  A controlled comparison of Transformer, LSTM–GRU and RNN–GRU encoder–decoder
+  models for English→German, English→French and English→Czech translation on
+  Multi30k, trained under an identical protocol and evaluated with BLEU, chrF,
+  chrF++, TER, METEOR and ROUGE-L with bootstrap confidence intervals and
+  paired significance tests.

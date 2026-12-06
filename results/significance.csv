@@ -1,0 +1,10 @@
+pair,model_a,model_b,delta_bleu,p_value,significant_0.05,n
+en-cs,lstm_gru,rnn_gru,0.333,0.496,False,1071
+en-cs,transformer,lstm_gru,2.554,0.0,True,1071
+en-cs,transformer,rnn_gru,2.886,0.0,True,1071
+en-de,lstm_gru,rnn_gru,-0.857,0.136,False,1000
+en-de,transformer,lstm_gru,6.403,0.0,True,1000
+en-de,transformer,rnn_gru,5.546,0.0,True,1000
+en-fr,lstm_gru,rnn_gru,-0.744,0.104,False,1071
+en-fr,transformer,lstm_gru,5.697,0.0,True,1071
+en-fr,transformer,rnn_gru,4.953,0.0,True,1071

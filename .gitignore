@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Experiment artefacts
+# Checkpoints are large and machine-specific; the metrics, tables and figures
+# that matter are committed under results/.
+runs/
+
+# Regenerable tokenisation cache (machine-specific)
+data/_cache/
+
+# Local material that is not part of the public repository
+legacy/
+_audit/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,48 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Byte-compile the package
+        run: python -m compileall -q mtlab scripts
+
+      - name: Notebooks are valid JSON
+        run: |
+          python - <<'PY'
+          import glob, json
+          paths = sorted(glob.glob("notebooks/*.ipynb"))
+          assert paths, "no notebooks found"
+          for path in paths:
+              nb = json.load(open(path, encoding="utf-8"))
+              assert nb["nbformat"] == 4, path
+          print(f"{len(paths)} notebooks OK")
+          PY
+
+      - name: Data files match dataset_card.json
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+
+          card = json.load(open("data/dataset_card.json", encoding="utf-8"))
+          checked = 0
+          for pair, splits in card["pairs"].items():
+              tgt = pair.split("-")[1]
+              for split, meta in splits.items():
+                  for side, ext in (("src", "en"), ("tgt", tgt)):
+                      path = os.path.join("data", pair, f"{split}.{ext}")
+                      digest = hashlib.sha1(open(path, "rb").read()).hexdigest()[:16]
+                      assert digest == meta[f"sha1_{side}"], f"hash mismatch: {path}"
+                      checked += 1
+          print(f"{checked} data files verified")
+          PY

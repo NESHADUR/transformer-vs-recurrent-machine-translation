@@ -1,0 +1,84 @@
+{
+  "source": "Multi30k (task1, raw)",
+  "pairs": {
+    "en-de": {
+      "train": {
+        "pairs": 29000,
+        "dropped_empty": 0,
+        "avg_src_tokens": 11.9,
+        "avg_tgt_tokens": 11.12,
+        "sha1_src": "9dcf8c2eca9c2478",
+        "sha1_tgt": "9199a0c38e11b397"
+      },
+      "val": {
+        "pairs": 1014,
+        "dropped_empty": 0,
+        "avg_src_tokens": 12.0,
+        "avg_tgt_tokens": 11.39,
+        "sha1_src": "395cb9a531e50c32",
+        "sha1_tgt": "906dfb907b1c789f"
+      },
+      "test": {
+        "pairs": 1000,
+        "dropped_empty": 0,
+        "avg_src_tokens": 11.88,
+        "avg_tgt_tokens": 10.9,
+        "sha1_src": "9982210315a70106",
+        "sha1_tgt": "23b8540ad62d72ce"
+      }
+    },
+    "en-fr": {
+      "train": {
+        "pairs": 29000,
+        "dropped_empty": 0,
+        "avg_src_tokens": 11.9,
+        "avg_tgt_tokens": 12.48,
+        "sha1_src": "9dcf8c2eca9c2478",
+        "sha1_tgt": "e753550034917f83"
+      },
+      "val": {
+        "pairs": 1014,
+        "dropped_empty": 0,
+        "avg_src_tokens": 12.0,
+        "avg_tgt_tokens": 12.52,
+        "sha1_src": "395cb9a531e50c32",
+        "sha1_tgt": "bed846e41bba33dc"
+      },
+      "test": {
+        "pairs": 1071,
+        "dropped_empty": 0,
+        "avg_src_tokens": 12.84,
+        "avg_tgt_tokens": 13.75,
+        "sha1_src": "919b154cd8fa767e",
+        "sha1_tgt": "b6c91623b8b4a33a"
+      }
+    },
+    "en-cs": {
+      "train": {
+        "pairs": 29000,
+        "dropped_empty": 0,
+        "avg_src_tokens": 11.9,
+        "avg_tgt_tokens": 9.05,
+        "sha1_src": "9dcf8c2eca9c2478",
+        "sha1_tgt": "10b3ad763ec89d1f"
+      },
+      "val": {
+        "pairs": 1014,
+        "dropped_empty": 0,
+        "avg_src_tokens": 12.0,
+        "avg_tgt_tokens": 8.99,
+        "sha1_src": "395cb9a531e50c32",
+        "sha1_tgt": "e026bee80d632a4d"
+      },
+      "test": {
+        "pairs": 1071,
+        "dropped_empty": 0,
+        "avg_src_tokens": 12.84,
+        "avg_tgt_tokens": 9.58,
+        "sha1_src": "919b154cd8fa767e",
+        "sha1_tgt": "598d5c031c3c6895"
+      }
+    }
+  },
+  "note": "train/val English source sentences are identical across en-de, en-fr and en-cs. test differs: en-de uses the Multi30k 2016 test split (1000 pairs), en-fr and en-cs use the Multi30k 2017 test split (1071 pairs)."
+}

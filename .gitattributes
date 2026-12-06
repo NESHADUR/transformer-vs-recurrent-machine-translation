@@ -1,0 +1,17 @@
+# Normalise text line endings in the repository, but never for the verified data:
+# dataset_card.json stores SHA-1 hashes of the exact bytes in data/.
+* text=auto
+
+# Shell scripts must keep LF to run on Linux / rented GPU boxes.
+*.sh    text eol=lf
+*.ps1   text eol=crlf
+*.ipynb text eol=lf
+
+# Checksum-verified corpus: disable all EOL conversion.
+data/** -text
+
+# Binary artefacts
+*.png   binary
+*.jpg   binary
+*.pdf   binary
+*.pt    binary
