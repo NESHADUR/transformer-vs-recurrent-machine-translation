@@ -13,7 +13,7 @@ The two recurrent systems share the same GRU decoder and the same masked
 Bahdanau attention and differ **only** in the encoder cell (`nn.LSTM` vs
 `nn.RNN`), which isolates the effect of the recurrence type. The Transformer
 uses standard multi-head self-attention. All nine models (3 architectures ×
-3 pairs) see the same 29,000 training pairs, the same-vocabulary construction and
+3 pairs) see the same 29,000 training pairs, the same vocabulary construction and
 the same early-stopping rule, and are evaluated on freely generated translations
 rather than teacher-forced predictions.
 
@@ -23,16 +23,16 @@ rather than teacher-forced predictions.
 
 * **The Transformer is the best model on all three pairs, and significantly**
   (+6.40 / +5.70 / +2.55 BLEU over LSTM–GRU; all six paired bootstrap tests
-  p < 0.001) — while using **less than half** the parameters of the recurrent
-  models (9.5 M vs 21.3 M on En→De). The advantage is architectural, not a
+  p < 0.001) — while using **about half or fewer** of the parameters of the
+  recurrent models (9.5 M vs 18.6–21.3 M on En→De). The advantage is architectural, not a
   capacity effect.
 * **The LSTM and RNN encoders are statistically indistinguishable**
   (Δ BLEU −0.86 / −0.74 / +0.33; p = 0.136 / 0.104 / 0.496). The LSTM's ~15 %
   extra parameters buy no measurable quality at this data scale.
 * **The Transformer emits far fewer `<unk>` tokens** than the recurrent models on
-  the same vocabulary (4.0 % vs 6.4–7.0 % on En→De), suggesting that global
-  attention copies rare source words more effectively than a fixed-size
-  recurrent state.
+  the same vocabulary (4.0 % vs 6.4–7.0 % on En→De), a pattern consistent with global
+  attention handling rare source words better than a fixed-size recurrent
+  state (not tested directly).
 * **Czech is much harder for every architecture** (19.4 vs 33–35 BLEU), the
   expected consequence of a word-level vocabulary for a morphologically rich
   target language.
@@ -84,7 +84,7 @@ dropped. See [`data/README.md`](data/README.md) for provenance and checksums.
 
 ### Training protocol
 
-Identical for all nine runs: batch size 128 with length bucketing, up to 30
+Identical for all nine runs: batch size 128 with length bucketing, up to 50
 epochs, early stopping (patience 6) on validation loss, label smoothing 0.1,
 dropout 0.1, gradient clipping 1.0, fp16 mixed precision. The Transformer uses
 Adam(0.9, 0.98) with the Noam warm-up schedule; the recurrent models use AdamW at
